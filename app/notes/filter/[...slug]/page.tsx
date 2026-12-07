@@ -24,7 +24,7 @@ export async function generateMetadata({
   const description = isAllNotes
     ? "Browse all your notes in NoteHub."
     : `Browse your ${tag} notes in NoteHub.`;
-  const url = `https://notehub.com/notes/filter/${slug.join("/")}`;
+  const url = `https://08-zustand-one-zeta.vercel.app/notes/filter/${slug.join("/")}`;
   return {
     title,
     description,
