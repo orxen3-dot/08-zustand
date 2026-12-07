@@ -1,23 +1,34 @@
 import TanStackProvider from "@/components/TanStackProvider/TanStackProvider";
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Roboto } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header/Header";
 import Footer from "@/components/Footer/Footer";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const roboto = Roboto({
+  weight: ["400", "500", "700"],
+  variable: "--font-roboto",
+  display: "swap",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
 
 export const metadata: Metadata = {
-  title: "Note Hub",
-  description: "A simple note-taking app",
+  title: "NoteHub",
+  description: "A simple note-taking app for managing your notes.",
+  openGraph: {
+    title: "NoteHub",
+    description: "A simple note-taking app for managing your notes.",
+    url: "https://notehub.com/",
+    images: [
+      {
+        url: "https://ac.goit.global/fullstack/react/notehub-og-meta.jpg",
+        width: 1200,
+        height: 630,
+        alt: "NoteHub application preview",
+      },
+    ],
+  },
 };
 
 export default function RootLayout({
@@ -28,8 +39,8 @@ export default function RootLayout({
   modal?: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
-      <body>
+    <html lang="en" >
+      <body className={roboto.variable}>
         <TanStackProvider>
           <Header />
           {children}
