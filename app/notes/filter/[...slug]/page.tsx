@@ -21,7 +21,9 @@ export async function generateMetadata({
   const tag = slug[0];
   const isAllNotes = tag === "all";
   const title = isAllNotes ? "All notes | NoteHub" : `${tag} notes | NoteHub`;
-  const description = isAllNotes ? "Browse all your notes in NoteHub." : `Browse your ${tag} notes in NoteHub.`;
+  const description = isAllNotes
+    ? "Browse all your notes in NoteHub."
+    : `Browse your ${tag} notes in NoteHub.`;
   const url = `https://notehub.com/notes/filter/${slug.join("/")}`;
   return {
     title,
@@ -36,9 +38,9 @@ export async function generateMetadata({
           width: 1200,
           height: 630,
           alt: "NoteHub application preview",
-        }
-      ]
-    }
+        },
+      ],
+    },
   };
 }
 

@@ -1,4 +1,3 @@
-
 import type { Metadata } from "next";
 import css from "./Home.module.css";
 

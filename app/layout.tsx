@@ -12,7 +12,6 @@ const roboto = Roboto({
   subsets: ["latin"],
 });
 
-
 export const metadata: Metadata = {
   title: "NoteHub",
   description: "A simple note-taking app for managing your notes.",
@@ -39,7 +38,7 @@ export default function RootLayout({
   modal?: React.ReactNode;
 }>) {
   return (
-    <html lang="en" >
+    <html lang="en">
       <body className={roboto.variable}>
         <TanStackProvider>
           <Header />

@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -42,9 +41,7 @@ export default function NoteForm() {
       router.push("/notes/filter/all");
     } catch (error) {
       setError(
-        error instanceof Error
-          ? error.message
-          : "Failed to create note",
+        error instanceof Error ? error.message : "Failed to create note",
       );
     } finally {
       setIsPending(false);
@@ -64,9 +61,7 @@ export default function NoteForm() {
           minLength={3}
           maxLength={50}
           required
-          onChange={(event) =>
-            setDraft({ title: event.target.value })
-          }
+          onChange={(event) => setDraft({ title: event.target.value })}
         />
       </div>
 
@@ -79,9 +74,7 @@ export default function NoteForm() {
           className={css.textarea}
           defaultValue={draft.content}
           maxLength={500}
-          onChange={(event) =>
-            setDraft({ content: event.target.value })
-          }
+          onChange={(event) => setDraft({ content: event.target.value })}
         />
       </div>
 
@@ -92,9 +85,7 @@ export default function NoteForm() {
           name="tag"
           className={css.select}
           defaultValue={draft.tag}
-          onChange={(event) =>
-            setDraft({ tag: event.target.value as NoteTag })
-          }
+          onChange={(event) => setDraft({ tag: event.target.value as NoteTag })}
         >
           <option value="Todo">Todo</option>
           <option value="Work">Work</option>
